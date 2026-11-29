@@ -1,0 +1,170 @@
+/* Enterprise Surface & Components */
+.sh-sidebar {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-main);
+}
+
+.sh-header {
+  background-color: color-mix(in srgb, var(--bg-sidebar) 92%, transparent);
+  border-bottom: 1px solid var(--border-main);
+  backdrop-filter: blur(12px);
+}
+
+.sh-card,
+.aether-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sh-card:hover,
+.aether-panel:hover {
+  border-color: var(--border-hover);
+}
+
+.sh-subcard {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-main);
+  border-radius: 10px;
+}
+
+.sh-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-main);
+  border-radius: 8px;
+  color: var(--text-main);
+  transition: border-color 0.15s ease;
+}
+.sh-input:focus {
+  outline: none;
+  border-color: var(--accent-brand);
+}
+
+.sh-btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-fg);
+  font-weight: 600;
+  border-radius: 8px;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.sh-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.sh-btn-outline {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-main);
+  border-radius: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.sh-btn-outline:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-hover);
+}
+
+.sh-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  text-align: left;
+}
+.sh-nav-item:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+}
+.sh-nav-item.active {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  font-weight: 600;
+  border: 1px solid var(--border-main);
+}
+
+@keyframes rwEntAmendGlow {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.7), 0 0 14px rgba(34, 211, 238, 0.25); }
+  50% { box-shadow: inset 0 0 0 2px rgba(168, 85, 247, 0.9), 0 0 22px rgba(34, 211, 238, 0.45); }
+}
+.rw-row-amended-glow {
+  animation: rwEntAmendGlow 2s ease-in-out infinite;
+  background: linear-gradient(90deg, rgba(8, 145, 178, 0.16) 0%, rgba(88, 28, 135, 0.12) 100%);
+}
+
+.badge-addon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  white-space: nowrap;
+}
+
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  white-space: nowrap;
+}
+
+.sidebar-collapsed {
+  width: 72px !important;
+}
+.sidebar-collapsed .sidebar-label,
+.sidebar-collapsed .sidebar-badge,
+.sidebar-collapsed .sidebar-group-title,
+.sidebar-collapsed .sidebar-profile-text {
+  display: none !important;
+}
+.sidebar-collapsed .sh-nav-item {
+  justify-content: center;
+  padding: 10px;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  70% { transform: scale(1.65); opacity: 0; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+.status-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 9999px;
+}

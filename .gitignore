@@ -1,0 +1,26 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+
+# Secrets, environment & backups
+.env
+.env.*
+*.bak
+*.log
+logs/
+*.pem
+*.key
+.keys/
+backup_before_sync/
+gateway/images_web/
+
+# Runtime databases, customer PII & uploads (must never be committed)
+data/
+gateway/data/
+uploads/
+
+# Backup folders, build artifacts & confidential ops docs
+gateway.fullbak.*/
+gateway/data.bak.*/
+build/
+Founder_Operations_Guide.md

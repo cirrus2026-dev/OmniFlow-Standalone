@@ -1,0 +1,184 @@
+/* ===================================================================== */
+/* MULTI-SKIN THEME ENGINE VARIABLES                                     */
+/* ===================================================================== */
+:root,
+html[data-skin="zinc-dark"] {
+  color-scheme: dark;
+  --bg-app: #09090b;
+  --bg-sidebar: #09090b;
+  --bg-surface: #0c0c0f;
+  --bg-elevated: #18181b;
+  --bg-input: #09090b;
+  --border-main: #27272a;
+  --border-hover: #3f3f46;
+  --text-main: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+  --accent-primary: #fafafa;
+  --accent-primary-fg: #09090b;
+  --accent-brand: #38bdf8;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+  --bg-pattern: none;
+}
+
+html[data-skin="clean-light"] {
+  color-scheme: light;
+  --bg-app: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-input: #ffffff;
+  --border-main: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --accent-primary: #0f172a;
+  --accent-primary-fg: #ffffff;
+  --accent-brand: #0284c7;
+  --card-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  --bg-pattern: none;
+}
+
+html[data-skin="midnight-blue"] {
+  color-scheme: dark;
+  --bg-app: #070d19;
+  --bg-sidebar: #091122;
+  --bg-surface: #0d172a;
+  --bg-elevated: #16233d;
+  --bg-input: #091122;
+  --border-main: #1e2f4d;
+  --border-hover: #314b78;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  --accent-primary: #38bdf8;
+  --accent-primary-fg: #04101f;
+  --accent-brand: #38bdf8;
+  --card-shadow: 0 8px 26px rgba(2, 6, 23, 0.55);
+  --bg-pattern: radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.08), transparent 40%);
+}
+
+html[data-skin="emerald-slate"] {
+  color-scheme: dark;
+  --bg-app: #06110e;
+  --bg-sidebar: #081612;
+  --bg-surface: #0c1f1a;
+  --bg-elevated: #132e27;
+  --bg-input: #081612;
+  --border-main: #1b3d34;
+  --border-hover: #285c4e;
+  --text-main: #ecfdf5;
+  --text-muted: #99bfb3;
+  --text-subtle: #648c80;
+  --accent-primary: #10b981;
+  --accent-primary-fg: #021c14;
+  --accent-brand: #34d399;
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --bg-pattern: radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.09), transparent 42%);
+}
+
+html[data-skin="aether-neon"] {
+  color-scheme: dark;
+  --bg-app: #050814;
+  --bg-sidebar: #070c1f;
+  --bg-surface: #0b132b;
+  --bg-elevated: #111d40;
+  --bg-input: #060a18;
+  --border-main: rgba(0, 240, 255, 0.24);
+  --border-hover: rgba(0, 240, 255, 0.5);
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  --accent-primary: #00f0ff;
+  --accent-primary-fg: #03101c;
+  --accent-brand: #00f0ff;
+  --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --bg-pattern:
+    radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 85% 15%, rgba(0, 240, 255, 0.12) 0%, transparent 40%),
+    linear-gradient(rgba(0, 240, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.025) 1px, transparent 1px);
+}
+
+body {
+  font-family: 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-void, var(--bg-app));
+  background-image: var(--bg-pattern);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  color: var(--text-main);
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Clean Light overrides synced with Modal Single Source Theme Engine */
+html[data-skin="clean-light"] .sh-card,
+html[data-skin="clean-light"] .aether-panel,
+html[data-skin="clean-light"] .grid-stack > .grid-stack-item > .grid-stack-item-content {
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html[data-skin="clean-light"] .sh-subcard {
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html[data-skin="clean-light"] .text-white,
+html[data-skin="clean-light"] .text-zinc-100,
+html[data-skin="clean-light"] .text-slate-100,
+html[data-skin="clean-light"] .text-slate-200 {
+  color: #0f172a !important;
+}
+/* คงสีตัวอักษรสว่างบนกรอบแชทพื้นเข้มและแถบ Quote ในโหมด Clean Light */
+html[data-skin="clean-light"] #chatMessageFeed .bg-cyan-950\/80,
+html[data-skin="clean-light"] #chatMessageFeed .bg-purple-950\/75,
+html[data-skin="clean-light"] #adminReplyQuoteBanner {
+  color: #f8fafc !important;
+}
+html[data-skin="clean-light"] .text-slate-300,
+html[data-skin="clean-light"] .text-zinc-300,
+html[data-skin="clean-light"] .text-slate-400,
+html[data-skin="clean-light"] .text-zinc-400 {
+  color: #475569 !important;
+}
+html[data-skin="clean-light"] :not(#rwAdminSettingsModal):not(#omniThemeModal) > .bg-slate-950:not(.fixed),
+html[data-skin="clean-light"] :not(#rwAdminSettingsModal):not(#omniThemeModal) > .bg-slate-900:not(.fixed),
+html[data-skin="clean-light"] .sh-card .bg-slate-900\/90,
+html[data-skin="clean-light"] .sh-card .bg-zinc-900 {
+  background-color: #f1f5f9 !important;
+}
+/* รักษาหน้าต่าง Modal ตั้งค่า (#rwAdminSettingsModal) ให้เป็นพื้นเข้มอ่านง่ายและคลิกปิดได้ 100% ทุกโหมดสกิน */
+#rwAdminSettingsModal,
+#omniThemeModal {
+  background-color: rgba(2, 6, 23, 0.78) !important;
+}
+html[data-skin="clean-light"] #rwAdminSettingsModal,
+html[data-skin="clean-light"] #rwAdminSettingsModal .text-white,
+html[data-skin="clean-light"] #rwAdminSettingsModal .text-slate-100,
+html[data-skin="clean-light"] #rwAdminSettingsModal .text-slate-200 {
+  color: #f8fafc !important;
+}
+html[data-skin="clean-light"] #rwAdminSettingsModal .text-slate-300,
+html[data-skin="clean-light"] #rwAdminSettingsModal .text-slate-400 {
+  color: #94a3b8 !important;
+}
+html[data-skin="clean-light"] .border-slate-800,
+html[data-skin="clean-light"] .border-slate-800\/90,
+html[data-skin="clean-light"] .border-slate-700,
+html[data-skin="clean-light"] .border-zinc-800 {
+  border-color: #cbd5e1 !important;
+}
+html[data-skin="clean-light"] .text-cyan-300,
+html[data-skin="clean-light"] .text-cyan-200 {
+  color: #0369a1 !important;
+}
+html[data-skin="clean-light"] .text-emerald-300 {
+  color: #047857 !important;
+}
+html[data-skin="clean-light"] .text-amber-300,
+html[data-skin="clean-light"] .text-amber-200 {
+  color: #b45309 !important;
+}
+html[data-skin="clean-light"] .text-purple-300,
+html[data-skin="clean-light"] .text-purple-200 {
+  color: #6d28d9 !important;
+}

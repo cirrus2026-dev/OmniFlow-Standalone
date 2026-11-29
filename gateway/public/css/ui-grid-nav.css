@@ -1,0 +1,221 @@
+/* ===================================================================== */
+/* GRIDSTACK DIRECT MANIPULATION STYLES                                  */
+/* ===================================================================== */
+.grid-stack {
+  margin: -6px;
+}
+.grid-stack > .grid-stack-item > .grid-stack-item-content {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Edit Layout Active Mode */
+body.layout-edit-mode .grid-stack > .grid-stack-item:not([gs-locked="yes"]) > .grid-stack-item-content {
+  border: 1.5px dashed var(--accent-brand);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.12), var(--card-shadow);
+}
+body.layout-edit-mode .grid-stack > .grid-stack-item[gs-locked="yes"] > .grid-stack-item-content {
+  border: 1.5px solid rgba(244, 63, 94, 0.55);
+}
+body.layout-edit-mode .gs-drag-handle {
+  cursor: grab !important;
+  background-color: color-mix(in srgb, var(--bg-elevated) 75%, transparent);
+}
+body.layout-edit-mode .gs-drag-handle:active {
+  cursor: grabbing !important;
+}
+body.layout-edit-mode .grid-stack > .grid-stack-item[gs-locked="yes"] .gs-drag-handle {
+  cursor: not-allowed !important;
+}
+
+.grid-stack > .grid-stack-item:not([gs-locked="yes"]) .gs-drag-handle {
+  cursor: grab !important;
+}
+.grid-stack > .grid-stack-item:not([gs-locked="yes"]) .gs-drag-handle:active {
+  cursor: grabbing !important;
+}
+.grid-stack > .grid-stack-item[gs-locked="yes"] .gs-drag-handle {
+  cursor: not-allowed !important;
+}
+
+/* Prevent buttons inside header from blocking header drag */
+.gs-drag-handle button,
+.gs-drag-handle a,
+.gs-drag-handle input,
+.gs-drag-handle select {
+  cursor: pointer !important;
+  pointer-events: auto;
+}
+
+/* Visible Resize Grip Always Active on Unlocked Cards (GridStack v10 Compatible) */
+.grid-stack > .grid-stack-item > .ui-resizable-handle {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 60 !important;
+  transition: opacity 0.15s ease;
+}
+.grid-stack > .grid-stack-item > .ui-resizable-se {
+  width: 28px !important;
+  height: 28px !important;
+  right: 2px !important;
+  bottom: 2px !important;
+  background-image: none !important;
+  transform: none !important;
+}
+.grid-stack > .grid-stack-item:not([gs-locked="yes"]):not(.ui-resizable-disabled) > .ui-resizable-handle {
+  display: block !important;
+  opacity: 0.9 !important;
+  pointer-events: auto !important;
+}
+.grid-stack > .grid-stack-item[gs-locked="yes"] > .ui-resizable-handle {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.grid-stack > .grid-stack-item:not([gs-locked="yes"]) > .ui-resizable-se {
+  cursor: nwse-resize !important;
+}
+.grid-stack > .grid-stack-item:not([gs-locked="yes"]) > .ui-resizable-se::after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 12px;
+  height: 12px;
+  border-right: 3px solid var(--accent-brand);
+  border-bottom: 3px solid var(--accent-brand);
+  border-bottom-right-radius: 3px;
+}
+
+.grid-stack-placeholder > .placeholder-content {
+  background-color: rgba(56, 189, 248, 0.1) !important;
+  border: 2px dashed var(--accent-brand) !important;
+  border-radius: 12px !important;
+}
+
+/* ===================================================================== */
+/* NAVIGATION LAYOUT ENGINE: SIDEBAR (DEFAULT) <-> TOPBAR MODE           */
+/* ===================================================================== */
+#topbarBrandCluster,
+#topbarNavRow {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  html[data-nav-layout="topbar"] #enterpriseSidebar {
+    display: none !important;
+  }
+  html[data-nav-layout="topbar"] #desktopSidebarCollapseBtn {
+    display: none !important;
+  }
+  html[data-nav-layout="topbar"] #topbarBrandCluster {
+    display: flex !important;
+  }
+  html[data-nav-layout="topbar"] #topbarNavRow {
+    display: flex !important;
+  }
+  html[data-nav-layout="topbar"] #inboxSplitContainer {
+    height: calc(100vh - 156px);
+  }
+}
+
+@media (max-width: 1023px) {
+  html[data-nav-layout="topbar"] #topbarBrandCluster {
+    display: flex !important;
+  }
+  html[data-nav-layout="topbar"] #topbarNavRow {
+    display: flex !important;
+  }
+}
+
+.sh-topbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sh-topbar-item:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+}
+.sh-topbar-item.active {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  font-weight: 700;
+  border-color: var(--accent-brand);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-brand) 28%, transparent);
+}
+.sh-topbar-dropdown {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+html[data-skin="clean-light"] .sh-topbar-dropdown {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+}
+.nav-layout-choice-card.active,
+.bar-style-choice-card.active {
+  border-color: var(--accent-brand) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-brand) 25%, transparent);
+}
+
+/* Bar Skin Style Engine: Minimal (:4001) vs Enterprise Classic */
+html[data-bar-style="minimal"] .bar-classic-only {
+  display: none !important;
+}
+html:not([data-bar-style="minimal"]) .bar-minimal-only {
+  display: none !important;
+}
+html[data-bar-style="classic"] .bar-logo-frame {
+  width: 3.25rem !important;
+  height: 3.25rem !important;
+  background: transparent !important;
+  border: none !important;
+}
+html[data-bar-style="classic"] #topbarBrandCluster .bar-logo-frame {
+  width: 3.75rem !important;
+  height: 3.75rem !important;
+}
+.sidebar-collapsed .bar-logo-frame {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+}
+html[data-bar-style="classic"] .bar-logo-frame img {
+  border-radius: 0 !important;
+}
+html[data-nav-layout="topbar"][data-bar-style="classic"] #topbarRightStack {
+  display: contents !important;
+}
+html[data-nav-layout="topbar"][data-bar-style="classic"] #topbarTelemetryRow {
+  order: 2;
+  margin-left: auto;
+}
+html[data-nav-layout="topbar"][data-bar-style="classic"] #topbarNavRow {
+  order: 3;
+  width: 100%;
+  padding: 0.5rem 0 0 0 !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  border-top: 1px solid rgba(63, 63, 70, 0.5) !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}

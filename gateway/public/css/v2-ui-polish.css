@@ -1,0 +1,12 @@
+/* gateway/public/css/v2-ui-polish.css
+ * V2 UI Polish Plugin — Responsive 2K / Ultrawide (>= 1920px) without modifying legacy HTML/JS.
+ */
+@media (min-width: 1920px) {
+  #viewSettingsEnterprise,
+  .max-w-\[1440px\] {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+}
