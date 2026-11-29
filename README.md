@@ -1,65 +1,86 @@
 # OmniFlow Standalone
 
-**Omnichannel AI Sales & Smart Operations** — ระบบผู้ช่วย AI ปิดการขายและจัดการแชทลูกค้าหลายช่องทาง (LINE, Facebook, WhatsApp, TikTok, Shopee, Lazada และอีกกว่า 20 ช่องทาง) พร้อมระบบคลังสินค้า คำนวณราคาอัตโนมัติ เปิดบิล CRM และ Flow Builder ในเครื่องคุณเอง
+> 🌐 **Language:** **English** | [🇹🇭 ภาษาไทย (Thai)](./README.th.md)
+
+**Omnichannel AI Sales & Smart Operations** — An on-premise AI sales assistant and unified inbox for 20+ messaging channels (LINE, Facebook, WhatsApp, TikTok, Shopee, Lazada, Instagram, Telegram, Web Chat, Email, and more), featuring deterministic price calculation, inventory & catalog sync, order/Kanban CRM, and a visual Flow Builder running 100% on your own machine.
 
 ---
 
-## 📦 วิธีติดตั้งและเปิดใช้งาน (1 คลิกพร้อมใช้)
+## ✨ Key Highlights
+- **100% Data Privacy (On-Premise):** Customer chats, orders, and product databases stay on your own Windows PC or private VPS.
+- **Unlimited AI Chat (BYOK / Local AI):** Connect your own Cloud API keys (Gemini, Groq, OpenAI, Claude, DeepSeek, OpenRouter) or run **Local AI via Ollama** with zero per-message markup.
+- **Deterministic Math & Price Guard:** Built-in calculation engine prevents LLM math hallucinations on area/unit/wholesale pricing.
+- **Flat-Rate Team Seats:** Included admin seats per tier without per-agent fees (`Starter: 5`, `Pro: 15`, `Enterprise: Unlimited`).
+- **1-Click OTA Updates:** Built-in signed update engine with automatic `.bak` backups and healthcheck auto-rollback.
 
-### วิธีที่ 1: ดับเบิลคลิกเปิดทันทีบน Windows (แนะนำสำหรับลูกค้าทั่วไป)
-1. ดาวน์โหลดและแตกไฟล์ ZIP (หรือ `git clone`)
-2. ดับเบิลคลิกไฟล์ **`Start-OmniFlow.bat`** ที่หน้าโฟลเดอร์หลัก (หรือ `installer/OmniFlow-Launcher.bat`)
-   - โปรแกรมจะตรวจสอบ Node.js, ติดตั้งแพ็กเกจ, สร้างคีย์ความปลอดภัย และเปิดหน้าเว็บ `http://127.0.0.1:4003` ขึ้นมาให้อัตโนมัติ
+---
 
-### วิธีที่ 2: รันผ่าน Docker (สำหรับ Server / VPS)
+## 🎁 Beta Tester Program & Pricing
+- **Standard Free Trial:** `14 days` (`free_trial`) — full feature evaluation.
+- **Beta Tester Early-Bird Access:** **`180 days` (`free_6m`)** — open for early-adopter shops to test in real operations and submit feedback via the in-app bug/feedback reporter.
+- **Paid Plans:**
+  - **Starter:** `฿1,490 / month` (1 shop, 5 admin seats)
+  - **Pro (Most Popular):** `฿2,990 / month` (up to 5 shops, 15 admin seats)
+  - **Enterprise:** `฿5,990 / month` (unlimited shops & admin seats)
+  - *Annual billing saves **25% (3 months free)**.*
+
+---
+
+## 📦 Quick Installation (1-Click Ready)
+
+### Option 1: Windows 1-Click Launcher (Recommended)
+1. Download and extract the ZIP (or `git clone`).
+2. Double-click **`Start-OmniFlow.bat`** in the root folder (or `installer/OmniFlow-Launcher.bat`).
+   - It automatically checks Node.js, installs dependencies, generates local security keys, and opens **`http://127.0.0.1:4003`** in your browser.
+
+### Option 2: Docker (For Server / VPS)
 ```bash
 cd gateway
 docker compose up -d --build
 ```
-เปิดเบราว์เซอร์ไปที่ `http://127.0.0.1:4003`
+Then open **`http://127.0.0.1:4003`** in your browser.
 
 ---
 
-## 🚀 คู่มือเริ่มต้นใช้งาน (ตั้งแต่สมัครไอดี จนพร้อมขายจริง)
+## 🚀 Getting Started (From Signup to Live Sales)
 
-### 1. สมัครไอดี / เข้าสู่ระบบ (First-Run Gate)
-เมื่อเปิดหน้าเว็บครั้งแรก จะพบหน้าต่างเข้าสู่ระบบ 3 แท็บ:
-1. **สมัครใช้งานครั้งแรก:** เลือกแพ็กเกจเริ่มต้น (`free_6m` ฟรี 180 วัน หรือ `free_trial`) ➔ กรอกชื่อร้าน, ชื่อ-นามสกุล, อีเมล, เบอร์โทร, รหัสผ่าน ($\ge 6$ ตัวอักษร) ➔ ติ๊กยอมรับเงื่อนไข ➔ กด **`สมัครสมาชิกและเปิดใช้งานทันที`**
-2. **เข้าสู่ระบบด้วยอีเมล:** สำหรับผู้ที่มีบัญชีอยู่แล้ว กรอกอีเมล + รหัสผ่าน ➔ กด **`เข้าสู่ระบบ OmniFlow`**
-3. **ใช้คีย์แพ็กเกจ (License Key):** นำ Product License Key + ชื่อร้านมากรอก ➔ กด **`ยืนยันคีย์แพ็กเกจ & เปิดใช้งานทันที`**
-   - *ระบบผูกสิทธิ์แบบ **1 บัญชี / 1 คีย์ = 1 เครื่องออนไลน์** หากล็อกอินเครื่องใหม่ เครื่องเดิมจะออกจากระบบอัตโนมัติ*
+### 1. Create Account / Sign In (First-Run Gate)
+On first launch, you will see 3 tabs:
+1. **Sign Up (First Time):** Choose **`Beta Tester 180 Days (free_6m)`** (from standard 14 days) or **`Standard Trial (free_trial)`** ➔ Enter shop name, full name, email, phone, password ($\ge 6$ characters) ➔ Accept Terms & B2B DPA ➔ Click **`Register & Activate`**.
+2. **Email Sign In:** For existing accounts, enter email + password ➔ Click **`Sign In to OmniFlow`**.
+3. **License Key:** Enter your Product License Key + shop name ➔ Click **`Activate License Key`**.
+   - *Licenses enforce **1 Account / 1 Key = 1 Online Machine**; logging in on a new machine signs out the previous one.*
 
-### 2. ติดตั้งชุดธุรกิจ (ตั้งสมอง & เครื่องมือเริ่มต้นให้บอท)
-1. กดปุ่ม **`ตั้งค่าระบบ`** มุมขวาบน ➔ เลือกแท็บ **ชุดธุรกิจ (Presets)**
-2. เลือกชุดธุรกิจที่ตรงกับร้านของคุณ (เช่น **`วัสดุก่อสร้างสั่งตัดตามขนาด`**)
-3. ตรงช่องคลังสินค้าเลือก **`คงคลังสินค้าเดิมทั้งหมด (Keep — แนะนำ)`**
-4. กดปุ่มสีฟ้า **`ติดตั้งและเริ่มใช้งานชุดธุรกิจนี้`**
-   - ระบบจะติดตั้ง **Master System Prompt** และเครื่องมือคำนวณราคา/ค้นคลัง/ส่งออเดอร์ให้อัตโนมัติ
+### 2. Install a Business Preset (Bot Brain & Tools)
+1. Click **`System Settings`** (top right) ➔ Select **`Business Presets`**.
+2. Choose the preset matching your store (e.g., **`Cut-to-Size Construction Materials`**).
+3. For inventory, select **`Keep existing catalog (Recommended)`**.
+4. Click **`Install & Activate Preset`** to load the Master System Prompt and calculation/lookup tools automatically.
 
-### 3. เชื่อมต่อสมอง AI (AI Brain)
-1. ในหน้า **`ตั้งค่าระบบ`** ไปที่แท็บ **AI Brain**
-2. เลือกผู้ให้บริการ AI (รองรับทั้ง **Cloud API** เช่น Gemini, Groq, OpenAI, Claude, DeepSeek, OpenRouter และ **Local AI** เช่น Ollama)
-3. วาง **API Key** (หรือกดสแกนโมเดลในเครื่องกรณีใช้ Ollama) แล้วเลือกโมเดล
-4. ปรับข้อความบริบทธุรกิจ / นโยบายร้านเป็นภาษาคนทั่วไปตามต้องการ
-5. กด **`ทดสอบเชื่อมต่อ`** ➔ เมื่อขึ้นสีเขียว ให้กด **`บันทึกการตั้งค่าทั้งหมด`**
+### 3. Connect Your AI Brain
+1. In **`System Settings`**, open the **`AI Brain`** tab.
+2. Choose your provider (**Cloud API**: Gemini, Groq, OpenAI, Claude, DeepSeek, OpenRouter, or **Local AI**: Ollama).
+3. Paste your **API Key** (or scan local Ollama models) and select a model.
+4. Customize your store context & policies in plain language.
+5. Click **`Test Connection`** ➔ Once green, click **`Save All Settings`**.
 
-### 4. ลงรายการสินค้า & ราคา
-1. ไปที่เมนู **`คลังสินค้า & ราคา`**
-2. เพิ่มรายการสินค้า (ชื่อสินค้า, ราคาปลีก/ส่ง, หน่วย, รูปภาพ) หรือนำเข้าไฟล์
-3. กด **`ซิงก์คลังสินค้า`** เพื่อให้บอทจดจำข้อมูลสินค้าและรูปภาพล่าสุดทันที
+### 4. Add Products & Pricing
+1. Open **`Catalog & Pricing`**.
+2. Add products (name, retail/wholesale price, unit, images) or import from file.
+3. Click **`Sync Catalog`** so the AI immediately recognizes your latest items and images.
 
-### 5. เชื่อมต่อช่องทางแชท (LINE / Facebook / WhatsApp ฯลฯ)
-1. ไปที่ **`ตั้งค่าระบบ`** ➔ แท็บ **ช่องทางการติดต่อ (Channels)**
-2. เลือกแพลตฟอร์มที่ต้องการ ➔ กดสวิตช์ **`เปิดใช้งาน (Enabled)`**
-3. วาง **Channel ID / Secret / Access Token** แล้วกด **`บันทึกการตั้งค่าทั้งหมด`**
-4. นำ **Webhook URL** ของระบบไปตั้งค่าที่แพลตฟอร์มนั้นๆ (ต้องมี HTTPS / Public URL เพื่อให้แพลตฟอร์มส่งข้อความเข้ามาได้)
+### 5. Connect Messaging Channels (LINE / Facebook / WhatsApp, etc.)
+1. Go to **`System Settings`** ➔ **`Channels`**.
+2. Select your platform ➔ Toggle **`Enabled`**.
+3. Enter your **Channel ID / Secret / Access Token** and click **`Save All Settings`**.
+4. Copy the generated **Webhook URL** into your platform developer console *(requires a public HTTPS URL / tunnel for external webhooks)*.
 
-### 6. ทดสอบคุยกับบอทก่อนเปิดขายจริง
-1. เข้าเมนู **`ห้องแชทรวมศูนย์`** ➔ กดปุ่ม **`จำลองแชท`**
-2. ลองพิมพ์ถามราคา ขอดูรูป หรือสั่งคำนวณพื้นที่/จำนวนสินค้า
-3. หากบอทตอบราคาและดึงรูปจากคลังได้ถูกต้อง ก็พร้อมใช้งานจริงกับลูกค้าได้ทันที
+### 6. Test in Chat Simulator Before Going Live
+1. Open **`Unified Inbox`** ➔ Click **`Chat Simulator`**.
+2. Ask for prices, product photos, or area/quantity calculations.
+3. Once the bot quotes prices and pulls catalog images accurately, you are ready for live customer chats.
 
 ---
 
-## 🔄 การอัปเดตระบบ (1-Click OTA Update)
-- เข้า **`ตั้งค่าระบบ`** ➔ หมวด **อัปเดต & สำรองข้อมูล (OTA)** ➔ กด **`ตรวจหาอัปเดต`** เพื่ออัปเดตเวอร์ชันใหม่ได้ทันทีโดยไม่กระทบข้อมูลร้านค้าและฐานข้อมูลเดิม
+## 🔄 Updating (1-Click OTA Update)
+- Open **`System Settings`** ➔ **`Updates & Backup (OTA)`** ➔ Click **`Check for Updates`** to install new releases safely without affecting your store data or SQLite database.
