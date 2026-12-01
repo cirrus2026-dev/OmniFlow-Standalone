@@ -15,14 +15,8 @@
 
 ---
 
-## 🎁 Beta Tester Program & Pricing
-- **Standard Free Trial:** `14 days` (`free_trial`) — full feature evaluation.
-- **Beta Tester Early-Bird Access:** **`180 days` (`free_6m`)** — open for early-adopter shops to test in real operations and submit feedback via the in-app bug/feedback reporter.
-- **Paid Plans:**
-  - **Starter:** `฿1,490 / month` (1 shop, 5 admin seats)
-  - **Pro (Most Popular):** `฿2,990 / month` (up to 5 shops, 15 admin seats)
-  - **Enterprise:** `฿5,990 / month` (unlimited shops & admin seats)
-  - *Annual billing saves **25% (3 months free)**.*
+## 🧪 ช่วงทดสอบ (Testing Phase)
+- **ช่วงทดสอบ / Testing Phase:** เปิดให้ดาวน์โหลดและทดลองใช้งานจริงระหว่างการพัฒนา (Open for testing and feedback during development).
 
 ---
 
@@ -46,7 +40,7 @@ Then open **`http://127.0.0.1:4003`** in your browser.
 
 ### 1. Create Account / Sign In (First-Run Gate)
 On first launch, you will see 3 tabs:
-1. **Sign Up (First Time):** Choose **`Beta Tester 180 Days (free_6m)`** (from standard 14 days) or **`Standard Trial (free_trial)`** ➔ Enter shop name, full name, email, phone, password ($\ge 6$ characters) ➔ Accept Terms & B2B DPA ➔ Click **`Register & Activate`**.
+1. **Sign Up (First Time):** Choose **Testing Phase (`ช่วงทดสอบ`)** ➔ Enter shop name, full name, email, phone, password ($\ge 6$ characters) ➔ Accept Terms & B2B DPA ➔ Click **`Register & Activate`**.
 2. **Email Sign In:** For existing accounts, enter email + password ➔ Click **`Sign In to OmniFlow`**.
 3. **License Key:** Enter your Product License Key + shop name ➔ Click **`Activate License Key`**.
    - *Licenses enforce **1 Account / 1 Key = 1 Online Machine**; logging in on a new machine signs out the previous one.*
