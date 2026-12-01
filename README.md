@@ -10,13 +10,13 @@
 - **100% Data Privacy (On-Premise):** Customer chats, orders, and product databases stay on your own Windows PC or private VPS.
 - **Unlimited AI Chat (BYOK / Local AI):** Connect your own Cloud API keys (Gemini, Groq, OpenAI, Claude, DeepSeek, OpenRouter) or run **Local AI via Ollama** with zero per-message markup.
 - **Deterministic Math & Price Guard:** Built-in calculation engine prevents LLM math hallucinations on area/unit/wholesale pricing.
-- **Team Collaboration & Visual Flow Builder:** Role-based admin access, real-time omnichannel inbox, and drag-and-drop AI automation flows (รองรับการทำงานร่วมกันเป็นทีม พร้อมระบบจัดการแชททุกช่องทางและตัวสร้าง Flow อัตโนมัติ).
+- **Team Collaboration & Visual Flow Builder:** Role-based admin access, real-time omnichannel inbox, and drag-and-drop AI automation flows.
 - **1-Click OTA Updates:** Built-in signed update engine with automatic `.bak` backups and healthcheck auto-rollback.
 
 ---
 
-## 🧪 ช่วงทดสอบ (Testing Phase)
-- **ช่วงทดสอบ / Testing Phase:** เปิดให้ดาวน์โหลดและทดลองใช้งานจริงระหว่างการพัฒนา (Open for testing and feedback during development).
+## 🧪 Testing Phase
+- **Testing Phase:** Open for download, real-world testing, and feedback during development.
 
 ---
 
@@ -40,7 +40,7 @@ Then open **`http://127.0.0.1:4003`** in your browser.
 
 ### 1. Create Account / Sign In (First-Run Gate)
 On first launch, you will see 3 tabs:
-1. **Sign Up (First Time):** Choose **Testing Phase (`ช่วงทดสอบ`)** ➔ Enter shop name, full name, email, phone, password ($\ge 6$ characters) ➔ Accept Terms & B2B DPA ➔ Click **`Register & Activate`**.
+1. **Sign Up (First Time):** Choose **Testing Phase** ➔ Enter shop name, full name, email, phone, password ($\ge 6$ characters) ➔ Accept Terms & B2B DPA ➔ Click **`Register & Activate`**.
 2. **Email Sign In:** For existing accounts, enter email + password ➔ Click **`Sign In to OmniFlow`**.
 3. **License Key:** Enter your Product License Key + shop name ➔ Click **`Activate License Key`**.
    - *Licenses enforce **1 Account / 1 Key = 1 Online Machine**; logging in on a new machine signs out the previous one.*
