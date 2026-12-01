@@ -10,7 +10,7 @@
 - **100% Data Privacy (On-Premise):** Customer chats, orders, and product databases stay on your own Windows PC or private VPS.
 - **Unlimited AI Chat (BYOK / Local AI):** Connect your own Cloud API keys (Gemini, Groq, OpenAI, Claude, DeepSeek, OpenRouter) or run **Local AI via Ollama** with zero per-message markup.
 - **Deterministic Math & Price Guard:** Built-in calculation engine prevents LLM math hallucinations on area/unit/wholesale pricing.
-- **Flat-Rate Team Seats:** Included admin seats per tier without per-agent fees (`Starter: 5`, `Pro: 15`, `Enterprise: Unlimited`).
+- **Team Collaboration & Visual Flow Builder:** Role-based admin access, real-time omnichannel inbox, and drag-and-drop AI automation flows (รองรับการทำงานร่วมกันเป็นทีม พร้อมระบบจัดการแชททุกช่องทางและตัวสร้าง Flow อัตโนมัติ).
 - **1-Click OTA Updates:** Built-in signed update engine with automatic `.bak` backups and healthcheck auto-rollback.
 
 ---
