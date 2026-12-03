@@ -1,8 +1,9 @@
 {
   "name": "omniflow-standalone-gateway",
-  "version": "1.0.2",
+  "version": "1.0.7",
   "dependencies": {
-    "@sentry/node": "^11.17.0"
+    "@sentry/node": "^11.17.0",
+    "jsqr": "^1.4.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

@@ -53,24 +53,25 @@ body.layout-edit-mode .grid-stack > .grid-stack-item[gs-locked="yes"] .gs-drag-h
   pointer-events: auto;
 }
 
-/* Visible Resize Grip Always Active on Unlocked Cards (GridStack v10 Compatible) */
+/* Invisible Interactive Resize Handles on Unlocked Cards (GridStack v10 Compatible) */
 .grid-stack > .grid-stack-item > .ui-resizable-handle {
-  opacity: 0;
+  opacity: 0 !important;
+  background-image: none !important;
   pointer-events: none;
   z-index: 60 !important;
-  transition: opacity 0.15s ease;
 }
 .grid-stack > .grid-stack-item > .ui-resizable-se {
-  width: 28px !important;
-  height: 28px !important;
-  right: 2px !important;
-  bottom: 2px !important;
+  width: 24px !important;
+  height: 24px !important;
+  right: 0 !important;
+  bottom: 0 !important;
   background-image: none !important;
   transform: none !important;
 }
 .grid-stack > .grid-stack-item:not([gs-locked="yes"]):not(.ui-resizable-disabled) > .ui-resizable-handle {
   display: block !important;
-  opacity: 0.9 !important;
+  opacity: 0 !important;
+  background-image: none !important;
   pointer-events: auto !important;
 }
 .grid-stack > .grid-stack-item[gs-locked="yes"] > .ui-resizable-handle {
@@ -82,15 +83,7 @@ body.layout-edit-mode .grid-stack > .grid-stack-item[gs-locked="yes"] .gs-drag-h
   cursor: nwse-resize !important;
 }
 .grid-stack > .grid-stack-item:not([gs-locked="yes"]) > .ui-resizable-se::after {
-  content: '';
-  position: absolute;
-  right: 5px;
-  bottom: 5px;
-  width: 12px;
-  height: 12px;
-  border-right: 3px solid var(--accent-brand);
-  border-bottom: 3px solid var(--accent-brand);
-  border-bottom-right-radius: 3px;
+  content: none !important;
 }
 
 .grid-stack-placeholder > .placeholder-content {
@@ -111,7 +104,8 @@ body.layout-edit-mode .grid-stack > .grid-stack-item[gs-locked="yes"] .gs-drag-h
   html[data-nav-layout="topbar"] #enterpriseSidebar {
     display: none !important;
   }
-  html[data-nav-layout="topbar"] #desktopSidebarCollapseBtn {
+  html[data-nav-layout="topbar"] #desktopSidebarCollapseBtn,
+  html[data-nav-layout="topbar"] #headerBrandCapsule {
     display: none !important;
   }
   html[data-nav-layout="topbar"] #topbarBrandCluster {
@@ -125,7 +119,16 @@ body.layout-edit-mode .grid-stack > .grid-stack-item[gs-locked="yes"] .gs-drag-h
   }
 }
 
+@media (min-width: 1280px) {
+  html[data-nav-layout="topbar"][data-bar-style="classic"] #inboxSplitContainer {
+    height: calc(100vh - 104px);
+  }
+}
+
 @media (max-width: 1023px) {
+  html[data-nav-layout="topbar"] #headerBrandCapsule {
+    display: none !important;
+  }
   html[data-nav-layout="topbar"] #topbarBrandCluster {
     display: flex !important;
   }
@@ -176,46 +179,47 @@ html[data-skin="clean-light"] .sh-topbar-dropdown {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-brand) 25%, transparent);
 }
 
-/* Bar Skin Style Engine: Minimal (:4001) vs Enterprise Classic */
+/* Bar Skin Style Engine: Minimal (:4001) vs Enterprise Classic (Topbar only; Sidebar always uses Minimal) */
+html:not([data-nav-layout="topbar"]) [data-bar-skin-section],
+html:not([data-nav-layout="topbar"]) .bar-classic-only,
 html[data-bar-style="minimal"] .bar-classic-only {
   display: none !important;
 }
-html:not([data-bar-style="minimal"]) .bar-minimal-only {
+html[data-nav-layout="topbar"][data-bar-style="classic"] .bar-minimal-only {
   display: none !important;
 }
-html[data-bar-style="classic"] .bar-logo-frame {
-  width: 3.25rem !important;
-  height: 3.25rem !important;
-  background: transparent !important;
-  border: none !important;
-}
-html[data-bar-style="classic"] #topbarBrandCluster .bar-logo-frame {
+html[data-nav-layout="topbar"][data-bar-style="classic"] .bar-logo-frame {
   width: 3.75rem !important;
   height: 3.75rem !important;
+  background: transparent !important;
+  border: none !important;
 }
 .sidebar-collapsed .bar-logo-frame {
   width: 2.75rem !important;
   height: 2.75rem !important;
 }
-html[data-bar-style="classic"] .bar-logo-frame img {
+html[data-nav-layout="topbar"][data-bar-style="classic"] .bar-logo-frame img {
   border-radius: 0 !important;
 }
 html[data-nav-layout="topbar"][data-bar-style="classic"] #topbarRightStack {
   display: contents !important;
 }
-html[data-nav-layout="topbar"][data-bar-style="classic"] #topbarTelemetryRow {
-  order: 2;
-  margin-left: auto;
-}
 html[data-nav-layout="topbar"][data-bar-style="classic"] #topbarNavRow {
-  order: 3;
-  width: 100%;
-  padding: 0.5rem 0 0 0 !important;
+  order: 2;
+  width: auto;
+  margin-left: 0.25rem;
+  margin-right: auto;
+  padding: 0 0 0 0.75rem !important;
   border-radius: 0 !important;
-  border-left: 0 !important;
+  border-top: 0 !important;
   border-right: 0 !important;
   border-bottom: 0 !important;
-  border-top: 1px solid rgba(63, 63, 70, 0.5) !important;
+  border-left: 1px solid var(--border-main) !important;
   background: transparent !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
+}
+html[data-nav-layout="topbar"][data-bar-style="classic"] #topbarTelemetryRow {
+  order: 3;
+  margin-left: auto;
 }

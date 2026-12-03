@@ -87,14 +87,7 @@ for /f "usebackq tokens=1,* delims==" %%A in (".env") do (
   if /i "%%A"=="PORT" set "APP_PORT=%%B"
 )
 
-echo [OmniFlow] Starting OmniFlow Enterprise v2 on http://127.0.0.1:%APP_PORT%/ ...
-start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://127.0.0.1:%APP_PORT%/'"
-"%NODE_EXE%" --env-file=.env src\server.mjs
-set "EXIT_CODE=%ERRORLEVEL%"
+echo [OmniFlow] Starting OmniFlow Enterprise v2 silently in background on http://127.0.0.1:%APP_PORT%/ ...
+powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "$p=%APP_PORT%; $up=$false; try { $r=Invoke-WebRequest -Uri ('http://127.0.0.1:'+$p+'/health') -TimeoutSec 2 -UseBasicParsing; if($r.StatusCode -eq 200){$up=$true} } catch {}; if(-not $up){ Start-Process -FilePath '%NODE_EXE%' -ArgumentList '--env-file=.env','src\server.mjs' -WorkingDirectory '%GW_DIR%' -WindowStyle Hidden; Start-Sleep -Seconds 3 }; Start-Process ('http://127.0.0.1:'+$p+'/')"
 popd
-
-if not "%EXIT_CODE%"=="0" (
-  echo [OmniFlow] Server exited with code %EXIT_CODE%.
-  pause
-)
-exit /b %EXIT_CODE%
+exit /b 0
