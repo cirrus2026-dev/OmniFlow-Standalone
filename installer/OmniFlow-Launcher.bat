@@ -73,7 +73,7 @@ if not exist "node_modules" (
 
 if not exist ".env" (
   echo [OmniFlow] First-run setup: generating secure .env configuration...
-  "%NODE_EXE%" -e "const fs=require('fs'),crypto=require('crypto');let pin;do{pin=String(crypto.randomInt(100000,1000000));}while(pin==='123456');const pepper=crypto.randomBytes(32).toString('hex');const piiKey=crypto.randomBytes(32).toString('hex');const env=['PORT=4003','NODE_ENV=production','ENABLE_SANDBOX_SIMULATOR=true','ADMIN_PIN='+pin,'OMNIFLOW_V2_HASH_PEPPER='+pepper,'OMNIFLOW_V2_PII_KEY='+piiKey,'OMNIFLOW_V2_DB_PATH=./data/omniflow-v2.db',''].join('\r\n');fs.writeFileSync('.env',env,'utf8');fs.writeFileSync('data/INITIAL_ADMIN_PIN.txt','Initial Admin PIN: '+pin+'\r\n','utf8');console.log('[OmniFlow] Initial Admin PIN generated (saved to gateway/data/INITIAL_ADMIN_PIN.txt): '+pin);"
+  "%NODE_EXE%" -e "const fs=require('fs'),crypto=require('crypto');const pepper=crypto.randomBytes(32).toString('hex');const piiKey=crypto.randomBytes(32).toString('hex');const env=['PORT=4003','NODE_ENV=production','ENABLE_SANDBOX_SIMULATOR=true','ADMIN_PIN=','OMNIFLOW_V2_HASH_PEPPER='+pepper,'OMNIFLOW_V2_PII_KEY='+piiKey,'OMNIFLOW_V2_DB_PATH=./data/omniflow-v2.db',''].join('\r\n');fs.writeFileSync('.env',env,'utf8');console.log('[OmniFlow] Initial .env configuration created (no Admin PIN pre-set; owner sets PIN in Account & Security).');"
   if errorlevel 1 (
     echo [ERROR] Failed to initialize .env configuration.
     popd

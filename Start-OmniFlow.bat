@@ -73,7 +73,7 @@ if not exist "node_modules" (
 
 if not exist ".env" (
   echo [OmniFlow] First-run setup: generating secure .env configuration...
-  "%NODE_EXE%" -e "const fs=require('fs'),crypto=require('crypto');let pin;do{pin=String(crypto.randomInt(100000,1000000));}while(pin==='123456');const pepper=crypto.randomBytes(32).toString('hex');const piiKey=crypto.randomBytes(32).toString('hex');const env=['PORT=4003','NODE_ENV=production','ENABLE_SANDBOX_SIMULATOR=true','ADMIN_PIN='+pin,'OMNIFLOW_V2_HASH_PEPPER='+pepper,'OMNIFLOW_V2_PII_KEY='+piiKey,'OMNIFLOW_V2_DB_PATH=./data/omniflow-v2.db',''].join('\r\n');fs.writeFileSync('.env',env,'utf8');fs.writeFileSync('data/INITIAL_ADMIN_PIN.txt','Initial Admin PIN: '+pin+'\r\n','utf8');console.log('[OmniFlow] Initial Admin PIN generated (saved to gateway/data/INITIAL_ADMIN_PIN.txt): '+pin);"
+  "%NODE_EXE%" -e "const fs=require('fs'),crypto=require('crypto');const pepper=crypto.randomBytes(32).toString('hex');const piiKey=crypto.randomBytes(32).toString('hex');const env=['PORT=4003','NODE_ENV=production','ENABLE_SANDBOX_SIMULATOR=true','ADMIN_PIN=','OMNIFLOW_V2_HASH_PEPPER='+pepper,'OMNIFLOW_V2_PII_KEY='+piiKey,'OMNIFLOW_V2_DB_PATH=./data/omniflow-v2.db',''].join('\r\n');fs.writeFileSync('.env',env,'utf8');console.log('[OmniFlow] Initial .env configuration created (no Admin PIN pre-set; owner sets PIN in Account & Security).');"
   if errorlevel 1 (
     echo [ERROR] Failed to initialize .env configuration.
     popd
@@ -87,15 +87,7 @@ for /f "usebackq tokens=1,* delims==" %%A in (".env") do (
   if /i "%%A"=="PORT" set "APP_PORT=%%B"
 )
 
-echo [OmniFlow] Starting OmniFlow Enterprise v2 on http://127.0.0.1:%APP_PORT%/ ...
-start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://127.0.0.1:%APP_PORT%/'"
-"%NODE_EXE%" --env-file=.env src\server.mjs
-set "EXIT_CODE=%ERRORLEVEL%"
+echo [OmniFlow] Starting OmniFlow Enterprise v2 silently in background on http://127.0.0.1:%APP_PORT%/ ...
+powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "$p=%APP_PORT%; $up=$false; try { $r=Invoke-WebRequest -Uri ('http://127.0.0.1:'+$p+'/health') -TimeoutSec 2 -UseBasicParsing; if($r.StatusCode -eq 200){$up=$true} } catch {}; if(-not $up){ Start-Process -FilePath '%NODE_EXE%' -ArgumentList '--env-file=.env','src\server.mjs' -WorkingDirectory '%GW_DIR%' -WindowStyle Hidden; Start-Sleep -Seconds 3 }; Start-Process ('http://127.0.0.1:'+$p+'/')"
 popd
-
-if not "%EXIT_CODE%"=="0" (
-  echo [OmniFlow] Server exited with code %EXIT_CODE%.
-  pause
-)
-exit /b %EXIT_CODE%
-:: OmniFlow Standalone v1.0.8
+exit /b 0
