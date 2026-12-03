@@ -98,3 +98,4 @@ if not "%EXIT_CODE%"=="0" (
   pause
 )
 exit /b %EXIT_CODE%
+:: OmniFlow Standalone v1.0.8
