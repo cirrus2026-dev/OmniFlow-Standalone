@@ -536,7 +536,7 @@
                     <div class="text-[10px] font-mono opacity-70">ชื่อสินค้า / รายการที่ AI ระบุได้:</div>
                     <input id="inspectStoneNameInput" type="text"
                       class="mt-0.5 sh-input w-full px-2.5 py-1 text-xs font-bold"
-                      placeholder="ระบุชื่อสินค้าหรือบริการที่ลูกค้าถามหา" />
+                      placeholder="ระบุชื่อสินค้าหรือรายการที่ต้องการตรวจสอบ" />
                     <div id="inspectCandidatesRow" class="mt-1.5 flex flex-wrap gap-1 items-center">
                       <span class="text-[9px] font-mono opacity-60">ตัวเลือกใกล้เคียง:</span>
                       <div id="inspectCandidateChips" class="flex flex-wrap gap-1"></div>
@@ -555,14 +555,13 @@
                   <p id="inspectDraftText" class="leading-relaxed">-</p>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                  <span id="inspectDemandSyncNote" class="text-[11px] font-mono opacity-75"></span>
+                <div class="flex flex-wrap items-center justify-end gap-2 pt-0.5">
                   <div class="flex flex-wrap items-center gap-2">
-                    <button id="saveDemandBtn" type="button" onclick="submitMissingStoneDemand()"
-                      class="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/45 flex items-center gap-1.5 transition">
-                      <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                      <span>บันทึกรายการที่ลูกค้าถามหา</span>
-                    </button>
+                    <a id="inspectBrowserSearchBtn" href="https://images.google.com/" target="_blank" rel="noopener noreferrer"
+                      class="hidden text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 inline-flex items-center gap-1.5 transition">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      <span>ค้นหาภาพในเบราว์เซอร์ (Google)</span>
+                    </a>
                     <button id="insertAltDraftBtn" type="button" onclick="insertAlternativeDraft()"
                       class="hidden text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-400/45 flex items-center gap-1.5 transition">
                       <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
