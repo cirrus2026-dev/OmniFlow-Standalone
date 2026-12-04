@@ -1,5 +1,5 @@
 @echo off
-setlocal enabledelayedexpansion
+setlocal
 title OmniFlow Enterprise v2 - 1-Click Launcher
 
 set "SCRIPT_DIR=%~dp0"
@@ -20,6 +20,7 @@ set "NPM_CMD="
 
 if exist "%ROOT_DIR%node.exe" (
   set "NODE_EXE=%ROOT_DIR%node.exe"
+  set "PATH=%ROOT_DIR%;%PATH%"
 ) else if exist "%ROOT_DIR%node-runtime\node.exe" (
   set "NODE_EXE=%ROOT_DIR%node-runtime\node.exe"
   set "PATH=%ROOT_DIR%node-runtime;%PATH%"
@@ -30,9 +31,17 @@ if exist "%ROOT_DIR%node.exe" (
   )
 )
 
+if defined NODE_EXE (
+  "%NODE_EXE%" -e "const [a,b]=process.versions.node.split('.').map(Number);process.exit(a>23||(a===23&&b>=4)||(a===22&&b>=13)?0:1)" >nul 2>&1
+  if errorlevel 1 (
+    echo [OmniFlow] Detected Node.js older than v22.13 ^(node:sqlite needs 22.13+^). Switching to portable Node.js v22...
+    set "NODE_EXE="
+  )
+)
+
 if not defined NODE_EXE (
-  echo [OmniFlow] Node.js not found. Downloading portable Node.js v22 runtime automatically...
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $zip=Join-Path $env:TEMP 'node-v22-win-x64.zip'; $dst='%ROOT_DIR%node-runtime'; Invoke-WebRequest -Uri 'https://nodejs.org/dist/v22.14.0/node-v22.14.0-win-x64.zip' -OutFile $zip; Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; Move-Item (Join-Path $env:TEMP 'node-v22.14.0-win-x64') $dst; Remove-Item $zip -Force"
+  echo [OmniFlow] Node.js 22.5+ not found. Downloading portable Node.js v22 runtime automatically...
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $zip=Join-Path $env:TEMP 'node-v22-win-x64.zip'; $dst=Join-Path $env:ROOT_DIR 'node-runtime'; Invoke-WebRequest -Uri 'https://nodejs.org/dist/v22.14.0/node-v22.14.0-win-x64.zip' -OutFile $zip -UseBasicParsing; Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; Move-Item (Join-Path $env:TEMP 'node-v22.14.0-win-x64') $dst; Remove-Item $zip -Force"
   if exist "%ROOT_DIR%node-runtime\node.exe" (
     set "NODE_EXE=%ROOT_DIR%node-runtime\node.exe"
     set "PATH=%ROOT_DIR%node-runtime;%PATH%"
@@ -73,7 +82,7 @@ if not exist "node_modules" (
 
 if not exist ".env" (
   echo [OmniFlow] First-run setup: generating secure .env configuration...
-  "%NODE_EXE%" -e "const fs=require('fs'),crypto=require('crypto');const pepper=crypto.randomBytes(32).toString('hex');const piiKey=crypto.randomBytes(32).toString('hex');const env=['PORT=4003','NODE_ENV=production','ENABLE_SANDBOX_SIMULATOR=true','ADMIN_PIN=','OMNIFLOW_V2_HASH_PEPPER='+pepper,'OMNIFLOW_V2_PII_KEY='+piiKey,'OMNIFLOW_V2_DB_PATH=./data/omniflow-v2.db',''].join('\r\n');fs.writeFileSync('.env',env,'utf8');console.log('[OmniFlow] Initial .env configuration created (no Admin PIN pre-set; owner sets PIN in Account & Security).');"
+  "%NODE_EXE%" -e "const fs=require('fs'),crypto=require('crypto');const pepper=crypto.randomBytes(32).toString('hex');const piiKey=crypto.randomBytes(32).toString('hex');const env=['PORT=4003','NODE_ENV=production','ENABLE_SANDBOX_SIMULATOR=true','OMNIFLOW_V2_HASH_PEPPER='+pepper,'OMNIFLOW_V2_PII_KEY='+piiKey,'OMNIFLOW_V2_DB_PATH=./data/omniflow-v2.db',''].join('\r\n');fs.writeFileSync('.env',env,'utf8');console.log('[OmniFlow] Initial .env configuration created (no Admin PIN pre-set; owner sets PIN in Account & Security).');"
   if errorlevel 1 (
     echo [ERROR] Failed to initialize .env configuration.
     popd
@@ -82,12 +91,7 @@ if not exist ".env" (
   )
 )
 
-set "APP_PORT=4003"
-for /f "usebackq tokens=1,* delims==" %%A in (".env") do (
-  if /i "%%A"=="PORT" set "APP_PORT=%%B"
-)
-
-echo [OmniFlow] Starting OmniFlow Enterprise v2 silently in background on http://127.0.0.1:%APP_PORT%/ ...
-powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "$p=%APP_PORT%; $up=$false; try { $r=Invoke-WebRequest -Uri ('http://127.0.0.1:'+$p+'/health') -TimeoutSec 2 -UseBasicParsing; if($r.StatusCode -eq 200){$up=$true} } catch {}; if(-not $up){ Start-Process -FilePath '%NODE_EXE%' -ArgumentList '--env-file=.env','src\server.mjs' -WorkingDirectory '%GW_DIR%' -WindowStyle Hidden; Start-Sleep -Seconds 3 }; Start-Process ('http://127.0.0.1:'+$p+'/')"
+echo [OmniFlow] Starting OmniFlow Enterprise v2 silently in background...
+powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "$p='4003'; try { $m=Select-String -LiteralPath (Join-Path $env:GW_DIR '.env') -Pattern '\A\s*PORT\s*=' | Select-Object -Last 1; if($m){ $p=($m.Line -replace '\A\s*PORT\s*=','' -replace '#.*\z','' -replace '[\s\x22\x27]','') } } catch {}; if($p -notmatch '\A[0-9]{2,5}\z' -or [int]$p -lt 1 -or [int]$p -gt 65535){$p='4003'}; $p=[string][int]$p; $url='http://127.0.0.1:'+$p; $up=$false; try { $r=Invoke-WebRequest -Uri ($url+'/health') -TimeoutSec 2 -UseBasicParsing; if($r.StatusCode -eq 200){$up=$true} } catch {}; if(-not $up){ Start-Process -FilePath $env:NODE_EXE -ArgumentList '--env-file=.env','src\server.mjs' -WorkingDirectory $env:GW_DIR -WindowStyle Hidden; for($i=0;$i -lt 16;$i++){ Start-Sleep -Milliseconds 500; try { $r=Invoke-WebRequest -Uri ($url+'/health') -TimeoutSec 1 -UseBasicParsing; if($r.StatusCode -eq 200){break} } catch {} } }; Start-Process ($url+'/')"
 popd
 exit /b 0
